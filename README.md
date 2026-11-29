@@ -5,33 +5,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07070a">
-  <meta name="description" content="MORII_82 — A futuristic digital art universe. Discover Golden Universe and Golden Phoenix.">
+  <meta name="description" content="MORII_82 — A futuristic digital art universe exploring golden light, cosmic worlds and imagination.">
+  <meta property="og:title" content="MORII_82 | Beyond Imagination">
+  <meta property="og:description" content="Discover the digital art universe of MORII_82.">
+  <meta property="og:type" content="website">
+
   <title>MORII_82 | Beyond Imagination</title>
 
   <style>
     :root {
       --bg: #07070a;
-      --gold: #d7ad59;
-      --gold-light: #ffe2a0;
-      --muted: #a7a5a1;
       --panel: #111116;
+      --panel-light: #191820;
+      --gold: #d7ad59;
+      --gold-light: #ffe4a3;
+      --text: #f5f0e5;
+      --muted: #aaa69c;
       --border: rgba(215,173,89,.25);
+      --glow: rgba(215,173,89,.16);
     }
 
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 85px;
+      scroll-padding-top: 95px;
     }
 
     body {
+      min-width: 320px;
       background: var(--bg);
-      color: #f5f2eb;
+      color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.7;
       overflow-x: hidden;
@@ -41,12 +49,11 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 15%, rgba(128,91,36,.13), transparent 55%),
-        radial-gradient(ellipse at 90% 80%, rgba(70,50,100,.10), transparent 45%),
-        #07070a;
+        radial-gradient(ellipse at 50% 0%, rgba(128,91,36,.17), transparent 55%),
+        radial-gradient(ellipse at 90% 80%, rgba(65,45,95,.09), transparent 45%);
     }
 
     a {
@@ -58,19 +65,23 @@
       font: inherit;
     }
 
+    img {
+      max-width: 100%;
+    }
+
     .container {
       width: min(1120px, 90%);
-      margin: auto;
+      margin-inline: auto;
     }
 
     /* HEADER */
 
-    header {
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7,7,10,.88);
-      backdrop-filter: blur(18px);
+      background: rgba(7,7,10,.91);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -87,9 +98,10 @@
       align-items: center;
       gap: 11px;
       color: var(--gold-light);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       letter-spacing: 3px;
+      flex-shrink: 0;
     }
 
     .brand img {
@@ -101,115 +113,92 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 29px;
+      flex-wrap: wrap;
+      gap: 25px;
     }
 
     .nav-links a {
-      color: #c8c1b4;
-      font-size: 12px;
-      letter-spacing: 1.8px;
-      transition: .3s;
+      color: #d0c8b9;
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      transition: color .25s;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
       color: var(--gold-light);
-    }
-
-    .nav-cta {
-      border: 1px solid var(--gold);
-      padding: 9px 16px;
-      color: var(--gold-light) !important;
     }
 
     /* HERO */
 
     .hero {
       min-height: 610px;
-      position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at center, rgba(160,115,45,.18), transparent 35%),
-        radial-gradient(ellipse at 50% 110%, rgba(92,64,28,.15), transparent 50%);
+      gap: 55px;
+      padding: 80px 0;
+      position: relative;
     }
 
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      border: 1px solid rgba(215,173,89,.10);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero::after {
-      width: 510px;
-      height: 510px;
-      border-color: rgba(215,173,89,.06);
-    }
-
-    .hero-content {
+    .hero-copy {
       position: relative;
       z-index: 2;
-      padding: 80px 15px;
     }
 
     .eyebrow {
       color: var(--gold);
-      font-size: 11px;
-      letter-spacing: 5px;
+      font-size: 10px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: clamp(48px, 10vw, 100px);
-      line-height: 1.1;
-      letter-spacing: 8px;
-      font-weight: 700;
+      margin: 20px 0;
       color: var(--gold-light);
-      text-shadow: 0 0 35px rgba(215,173,89,.2);
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 1.05;
+      letter-spacing: 3px;
+      font-weight: 700;
+      text-shadow: 0 0 35px rgba(215,173,89,.18);
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
     }
 
     .hero h2 {
-      margin-top: 20px;
-      font-size: clamp(16px, 3vw, 24px);
+      color: #eee5d5;
+      font-size: 17px;
+      letter-spacing: 4px;
       font-weight: 400;
-      letter-spacing: 5px;
-      color: #e7dfd0;
     }
 
-    .hero p {
-      max-width: 570px;
-      margin: 22px auto 0;
+    .hero-description {
+      max-width: 510px;
+      margin-top: 20px;
       color: var(--muted);
       font-size: 14px;
     }
 
     .hero-actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 35px;
+      gap: 13px;
+      margin-top: 30px;
     }
 
     .btn {
+      min-height: 46px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 47px;
-      padding: 12px 25px;
-      font-size: 11px;
-      letter-spacing: 2px;
+      padding: 11px 22px;
       border: 1px solid var(--gold);
-      transition: .3s;
-      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      transition: .25s;
     }
 
     .btn-primary {
@@ -219,7 +208,7 @@
 
     .btn-primary:hover {
       background: var(--gold-light);
-      box-shadow: 0 0 25px rgba(215,173,89,.3);
+      box-shadow: 0 0 25px var(--glow);
     }
 
     .btn-outline {
@@ -228,44 +217,62 @@
     }
 
     .btn-outline:hover {
-      background: rgba(215,173,89,.12);
+      background: rgba(215,173,89,.1);
     }
 
-    /* SECTION TITLES */
+    .hero-art {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      z-index: -1;
+      border: 1px solid rgba(215,173,89,.2);
+      transform: rotate(3deg);
+    }
+
+    .hero-art img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 70px #000;
+    }
+
+    /* GENERAL SECTIONS */
 
     .section {
-      padding: 100px 0;
+      padding: 90px 0;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-heading span {
-      color: var(--gold);
-      font-size: 10px;
-      letter-spacing: 5px;
+      margin-bottom: 42px;
     }
 
     .section-heading h2 {
+      margin-top: 9px;
       color: var(--gold-light);
-      font-size: clamp(27px, 5vw, 39px);
-      letter-spacing: 4px;
-      margin-top: 10px;
+      font-size: clamp(29px, 5vw, 42px);
+      letter-spacing: 3px;
+      font-weight: 400;
     }
 
     .section-heading p {
+      margin-top: 10px;
       color: var(--muted);
       font-size: 13px;
-      margin-top: 12px;
     }
 
-    .line {
+    .gold-line {
       width: 65px;
       height: 1px;
+      margin: 17px auto 0;
       background: var(--gold);
-      margin: 19px auto 0;
       box-shadow: 0 0 12px var(--gold);
     }
 
@@ -274,33 +281,52 @@
     .gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 30px;
+      gap: 28px;
     }
 
     .art-card {
-      background: linear-gradient(145deg, #17171d, #0d0d11);
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--panel-light), #0c0c11);
       border: 1px solid var(--border);
-      padding: 13px;
-      transition: transform .35s, border-color .35s, box-shadow .35s;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
     }
 
     .art-card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-6px);
       border-color: var(--gold);
       box-shadow: 0 15px 40px rgba(0,0,0,.4);
     }
 
-    .art-image {
+    .art-open {
+      display: block;
+      width: 100%;
+      padding: 10px 10px 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .art-open img {
+      display: block;
       width: 100%;
       aspect-ratio: 1 / 1;
       object-fit: cover;
-      display: block;
-      cursor: zoom-in;
       background: #17171d;
+      transition: filter .3s;
+    }
+
+    .art-open:hover img {
+      filter: brightness(1.08);
+    }
+
+    .art-open:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: -3px;
     }
 
     .art-info {
-      padding: 20px 10px 12px;
+      padding: 19px 20px 23px;
     }
 
     .art-number {
@@ -310,45 +336,90 @@
     }
 
     .art-info h3 {
-      color: #f1dfb8;
+      margin-top: 7px;
+      color: var(--gold-light);
       font-size: 22px;
-      margin-top: 6px;
+      font-weight: 400;
     }
 
     .art-info p {
+      margin-top: 7px;
       color: var(--muted);
       font-size: 13px;
-      margin-top: 7px;
     }
 
     .art-status {
       display: inline-block;
       margin-top: 15px;
-      border: 1px solid var(--border);
       padding: 5px 10px;
+      border: 1px solid var(--border);
       color: var(--gold);
       font-size: 9px;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
+    }
+
+    /* STORY */
+
+    .story {
+      padding: 70px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(110deg, rgba(215,173,89,.07), transparent);
+    }
+
+    .story h2 {
+      margin-top: 12px;
+      color: var(--gold-light);
+      font-size: clamp(27px, 5vw, 39px);
+      font-weight: 400;
+    }
+
+    .story p {
+      max-width: 750px;
+      margin: 20px auto;
+      color: #c9c1b2;
+      font-size: 15px;
+    }
+
+    .signature {
+      margin-top: 22px;
+      color: var(--gold);
+      font-size: 25px;
+      font-style: italic;
     }
 
     /* ABOUT */
 
     .about-box {
-      max-width: 800px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      gap: 35px;
+      max-width: 820px;
       margin: auto;
-      text-align: center;
-      padding: 45px 30px;
+      padding: 35px;
       border: 1px solid var(--border);
       background: linear-gradient(145deg, rgba(215,173,89,.07), rgba(20,20,25,.5));
     }
 
-    .about-box p {
-      color: #bdb6a9;
-      font-size: 15px;
+    .about-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      margin: auto;
     }
 
-    .about-box p + p {
-      margin-top: 18px;
+    .about-box h3 {
+      margin: 8px 0;
+      color: var(--gold-light);
+      font-size: 27px;
+      font-weight: 400;
+    }
+
+    .about-box p {
+      color: #c4bdaf;
+      font-size: 14px;
     }
 
     /* COLLECTION */
@@ -356,27 +427,27 @@
     .collection-box {
       max-width: 850px;
       margin: auto;
+      padding: 45px 25px;
       text-align: center;
-      padding: 50px 25px;
-      background: radial-gradient(ellipse at center, rgba(215,173,89,.10), transparent 70%);
       border: 1px solid var(--border);
+      background: radial-gradient(ellipse at center, rgba(215,173,89,.1), transparent 70%);
     }
 
     .collection-symbol {
       color: var(--gold);
-      font-size: 42px;
-      margin-bottom: 15px;
+      font-size: 43px;
     }
 
     .collection-box h3 {
+      margin-top: 10px;
       color: var(--gold-light);
-      font-size: 23px;
+      font-size: 22px;
       letter-spacing: 2px;
     }
 
     .collection-box p {
-      max-width: 580px;
-      margin: 15px auto 0;
+      max-width: 570px;
+      margin: 14px auto;
       color: var(--muted);
       font-size: 13px;
     }
@@ -385,83 +456,123 @@
 
     .contact-area {
       text-align: center;
-    }
-
-    .contact-area p {
       color: var(--muted);
       font-size: 14px;
     }
 
     /* FOOTER */
 
-    footer {
-      border-top: 1px solid var(--border);
+    .site-footer {
       padding: 35px 0;
-      text-align: center;
+      border-top: 1px solid var(--border);
       background: #08080b;
+      text-align: center;
     }
 
-    footer .footer-brand {
+    .footer-brand {
       color: var(--gold);
-      letter-spacing: 4px;
       font-size: 19px;
       font-weight: bold;
+      letter-spacing: 4px;
     }
 
-    footer p {
-      color: #77736b;
+    .site-footer p {
+      margin-top: 8px;
+      color: #858078;
       font-size: 11px;
-      margin-top: 10px;
     }
 
-    /* LIGHTBOX */
+    /* IMAGE VIEWER */
+
+    [hidden] {
+      display: none !important;
+    }
 
     .lightbox {
-      display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(0,0,0,.96);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 60px 15px 20px;
+      padding: 65px 16px 25px;
+      background: rgba(0,0,0,.97);
+      backdrop-filter: blur(12px);
     }
 
-    .lightbox.active {
+    .lightbox-content {
+      max-width: 100%;
+      max-height: 100%;
       display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .lightbox img {
-      max-width: 95%;
-      max-height: 85vh;
+    .lightbox-image {
+      display: block;
+      max-width: min(94vw, 1100px);
+      max-height: 82vh;
       object-fit: contain;
       border: 1px solid var(--gold);
-      box-shadow: 0 0 35px rgba(215,173,89,.15);
+      box-shadow: 0 0 40px rgba(215,173,89,.15);
     }
 
     .close-lightbox {
       position: absolute;
-      top: 15px;
-      right: 24px;
-      background: transparent;
-      border: none;
+      top: 12px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #111;
       color: var(--gold-light);
-      font-size: 43px;
+      font-size: 32px;
+      line-height: 1;
       cursor: pointer;
+    }
+
+    .close-lightbox:hover {
+      background: #292016;
+      border-color: var(--gold);
+    }
+
+    /* ACCESSIBILITY */
+
+    :focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 10px;
+      top: -100px;
+      z-index: 10000;
+      padding: 10px;
+      background: var(--gold);
+      color: #111;
+    }
+
+    .skip-link:focus {
+      top: 10px;
     }
 
     /* RESPONSIVE */
 
-    @media (max-width: 700px) {
+    @media (max-width: 760px) {
       .navbar {
         flex-direction: column;
+        justify-content: center;
         padding: 13px 0;
+        gap: 12px;
       }
 
       .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
         justify-content: center;
+        gap: 12px 18px;
       }
 
       .nav-links a {
@@ -469,28 +580,66 @@
       }
 
       .hero {
-        min-height: 530px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 65px 0;
+        gap: 42px;
       }
 
-      .hero h1 {
-        letter-spacing: 4px;
+      .hero-copy {
+        text-align: center;
       }
 
-      .hero h2 {
-        letter-spacing: 2px;
+      .hero-description {
+        margin-inline: auto;
       }
 
-      .section {
-        padding: 70px 0;
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-art {
+        width: min(100%, 520px);
+        margin: auto;
       }
 
       .gallery {
         grid-template-columns: 1fr;
-        gap: 22px;
+      }
+
+      .section {
+        padding: 65px 0;
       }
 
       .about-box {
-        padding: 30px 20px;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+        padding: 25px 20px;
+      }
+
+      .about-logo {
+        width: 115px;
+        height: 115px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
       }
     }
 
@@ -499,8 +648,11 @@
         scroll-behavior: auto;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
       }
     }
   </style>
@@ -508,18 +660,21 @@
 
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- HEADER -->
-  <header>
+  <header class="site-header">
     <div class="container navbar">
 
-      <a href="#home" class="brand">
-        <img src="assets/morii-logo.png" alt="MORII_82 Logo">
+      <a class="brand" href="#home" aria-label="MORII_82 Home">
+        <img src="assets/morii-logo.png" alt="">
         <span>MORII_82</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home">HOME</a>
         <a href="#gallery">GALLERY</a>
+        <a href="#story">STORY</a>
         <a href="#about">ABOUT</a>
         <a href="#collection">COLLECTION</a>
         <a href="#contact">CONTACT</a>
@@ -528,35 +683,49 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-content">
+    <section class="container hero" id="home">
 
-        <div class="eyebrow">DIGITAL ART • CREATIVE UNIVERSE</div>
+      <div class="hero-copy">
 
-        <h1>MORII_82</h1>
+        <div class="eyebrow">
+          Independent Digital Art · Collection 01
+        </div>
+
+        <h1>
+          MORII_<span>82</span>
+        </h1>
 
         <h2>BEYOND IMAGINATION</h2>
 
-        <p>
-          Enter a universe where imagination meets digital art.
-          Discover unique creations inspired by cosmic beauty,
-          golden light and limitless creativity.
+        <p class="hero-description">
+          Enter an imagined universe where cosmic wonder meets golden mythology.
+          Discover visual stories inspired by rebirth, mystery and the beauty
+          of worlds beyond our own.
         </p>
 
         <div class="hero-actions">
-          <a href="#gallery" class="btn btn-primary">
+          <a class="btn btn-primary" href="#gallery">
             EXPLORE ARTWORKS
           </a>
 
-          <a href="#about" class="btn btn-outline">
+          <a class="btn btn-outline" href="#about">
             DISCOVER MORII
           </a>
         </div>
 
       </div>
+
+      <div class="hero-art">
+        <img
+          src="assets/golden-universe.png"
+          alt="Golden Universe — a luminous golden tree in a cosmic world"
+          fetchpriority="high"
+        >
+      </div>
+
     </section>
 
     <!-- GALLERY -->
@@ -564,58 +733,92 @@
       <div class="container">
 
         <div class="section-heading">
-          <span>THE DIGITAL COLLECTION</span>
-          <h2>ART GALLERY</h2>
-          <div class="line"></div>
+          <div class="eyebrow">Selected Works · 2026</div>
+          <h2>THE COLLECTION</h2>
+          <div class="gold-line"></div>
           <p>Two visions. One creative universe.</p>
         </div>
 
         <div class="gallery">
 
+          <!-- ARTWORK 01 -->
           <article class="art-card">
 
-            <img
-              class="art-image"
-              src="assets/golden-universe.png"
-              alt="Golden Universe digital artwork"
-              loading="lazy"
+            <button
+              class="art-open"
+              type="button"
+              data-art-image="assets/golden-universe.png"
+              data-art-alt="The Golden Universe — a luminous golden tree in a cosmic world"
+              aria-label="Open Golden Universe artwork"
             >
+              <img
+                src="assets/golden-universe.png"
+                alt="Golden Universe digital artwork"
+                loading="lazy"
+              >
+            </button>
 
             <div class="art-info">
-              <span class="art-number">ARTWORK 001</span>
-              <h3>Golden Universe</h3>
+              <div class="art-number">ARTWORK 001</div>
+              <h3>The Golden Universe</h3>
               <p>
-                A journey beyond reality, where golden light
-                reveals the beauty of an endless universe.
+                A symbol of life, wonder and eternity — a golden tree
+                at the heart of an endless cosmos.
               </p>
-              <span class="art-status">COLLECTION PREVIEW</span>
+              <span class="art-status">PORTFOLIO PREVIEW</span>
             </div>
 
           </article>
 
+          <!-- ARTWORK 02 -->
           <article class="art-card">
 
-            <img
-              class="art-image"
-              src="assets/golden-phoenix.png"
-              alt="Golden Phoenix digital artwork"
-              loading="lazy"
+            <button
+              class="art-open"
+              type="button"
+              data-art-image="assets/golden-phoenix.png"
+              data-art-alt="The Golden Phoenix — a radiant phoenix soaring through a cosmic sky"
+              aria-label="Open Golden Phoenix artwork"
             >
+              <img
+                src="assets/golden-phoenix.png"
+                alt="Golden Phoenix digital artwork"
+                loading="lazy"
+              >
+            </button>
 
             <div class="art-info">
-              <span class="art-number">ARTWORK 002</span>
-              <h3>Golden Phoenix</h3>
+              <div class="art-number">ARTWORK 002</div>
+              <h3>The Golden Phoenix</h3>
               <p>
-                A timeless symbol of rebirth, strength,
-                transformation and eternal imagination.
+                Born from the ashes, rising beyond the stars.
+                A vision of renewal, courage and transformation.
               </p>
-              <span class="art-status">COLLECTION PREVIEW</span>
+              <span class="art-status">PORTFOLIO PREVIEW</span>
             </div>
 
           </article>
 
         </div>
       </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+
+      <div class="eyebrow">The Vision</div>
+
+      <h2>Dream · Create · Collect</h2>
+
+      <p>
+        Every artwork is a window into a universe of its own.
+        The Golden Universe celebrates the wonder of creation;
+        The Golden Phoenix carries the promise of beginning again.
+        Together, they open the first chapter of the MORII_82 visual world.
+      </p>
+
+      <div class="signature">MORII_82</div>
+
     </section>
 
     <!-- ABOUT -->
@@ -623,53 +826,61 @@
       <div class="container">
 
         <div class="section-heading">
-          <span>THE STORY BEHIND THE ART</span>
+          <div class="eyebrow">The Creative Identity</div>
           <h2>ABOUT MORII_82</h2>
-          <div class="line"></div>
+          <div class="gold-line"></div>
         </div>
 
         <div class="about-box">
-          <p>
-            MORII_82 is an independent digital art identity
-            built around imagination, creativity and futuristic aesthetics.
-          </p>
 
-          <p>
-            Inspired by the universe, golden elements and powerful symbols,
-            each artwork represents a different vision of digital expression.
-          </p>
+          <img
+            class="about-logo"
+            src="assets/morii-logo.png"
+            alt="MORII_82 golden logo"
+            loading="lazy"
+          >
 
-          <p>
-            Our mission is to create a distinctive artistic universe
-            where every creation tells its own story.
-          </p>
+          <div>
+            <div class="eyebrow">The Artist</div>
+            <h3>MORII_82</h3>
+
+            <p>
+              An independent digital-art identity exploring fantasy,
+              cosmic landscapes and golden visual symbolism.
+              These works are part of an evolving creative practice
+              built around imagination and digital expression.
+            </p>
+          </div>
+
         </div>
 
       </div>
     </section>
 
-    <!-- COLLECTION -->
+    <!-- COLLECTION STATUS -->
     <section class="section" id="collection">
       <div class="container">
 
         <div class="section-heading">
-          <span>THE NEXT CHAPTER</span>
+          <div class="eyebrow">The Next Chapter</div>
           <h2>DIGITAL COLLECTION</h2>
-          <div class="line"></div>
+          <div class="gold-line"></div>
         </div>
 
         <div class="collection-box">
+
           <div class="collection-symbol">✧</div>
 
           <h3>THE MORII_82 UNIVERSE</h3>
 
           <p>
             Our digital art collection is being prepared.
-            More information about the official NFT collection
-            will be announced when it is ready.
+            Official NFT details and marketplace links
+            will be announced when the collection is ready.
           </p>
 
           <span class="art-status">NFT PREPARATION</span>
+
         </div>
 
       </div>
@@ -680,9 +891,9 @@
       <div class="container">
 
         <div class="section-heading">
-          <span>LET'S CONNECT</span>
+          <div class="eyebrow">Let's Connect</div>
           <h2>CONTACT</h2>
-          <div class="line"></div>
+          <div class="gold-line"></div>
         </div>
 
         <div class="contact-area">
@@ -700,61 +911,110 @@
   </main>
 
   <!-- FOOTER -->
-  <footer>
+  <footer class="site-footer">
     <div class="container">
+
       <div class="footer-brand">MORII_82</div>
+
       <p>BEYOND IMAGINATION</p>
-      <p>© 2026 MORII_82. All Rights Reserved.</p>
+
+      <p>© 2026 MORII_82 · ALL RIGHTS RESERVED</p>
+
     </div>
   </footer>
 
-  <!-- IMAGE LIGHTBOX -->
+  <!-- IMAGE VIEWER -->
   <div
     class="lightbox"
     id="lightbox"
     role="dialog"
     aria-modal="true"
-    aria-label="Artwork preview"
+    aria-label="Artwork image viewer"
+    aria-hidden="true"
+    hidden
   >
 
     <button
       class="close-lightbox"
       id="closeLightbox"
       type="button"
-      aria-label="Close image"
+      aria-label="Close image viewer"
     >&times;</button>
 
-    <img id="lightboxImage" src="" alt="Artwork preview">
+    <div class="lightbox-content">
+      <img
+        class="lightbox-image"
+        id="lightboxImage"
+        src=""
+        alt=""
+      >
+    </div>
 
   </div>
 
   <!-- JAVASCRIPT -->
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    (function () {
+      "use strict";
 
       const lightbox = document.getElementById("lightbox");
       const preview = document.getElementById("lightboxImage");
       const closeButton = document.getElementById("closeLightbox");
-      const images = document.querySelectorAll(".art-card img");
+      const artButtons = document.querySelectorAll(".art-open");
 
-      function closeViewer() {
-        lightbox.classList.remove("active");
-        preview.src = "";
-        document.body.style.overflow = "";
+      if (!lightbox || !preview || !closeButton || !artButtons.length) {
+        console.error("MORII_82: Image viewer elements are missing.");
+        return;
       }
 
-      images.forEach(function (image) {
+      let lastFocusedElement = null;
+      let previousBodyOverflow = "";
 
-        image.addEventListener("click", function () {
+      function openViewer(button) {
+        const imagePath = button.getAttribute("data-art-image");
+        const imageAlt = button.getAttribute("data-art-alt") || "Artwork preview";
 
-          preview.src = image.src;
-          preview.alt = image.alt;
+        if (!imagePath) {
+          console.error("MORII_82: Artwork image path is missing.");
+          return;
+        }
 
-          lightbox.classList.add("active");
-          document.body.style.overflow = "hidden";
+        lastFocusedElement = button;
+        previousBodyOverflow = document.body.style.overflow;
 
+        preview.src = imagePath;
+        preview.alt = imageAlt;
+
+        lightbox.hidden = false;
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+      }
+
+      function closeViewer() {
+        if (lightbox.hidden) {
+          return;
+        }
+
+        lightbox.hidden = true;
+        lightbox.setAttribute("aria-hidden", "true");
+
+        preview.removeAttribute("src");
+        preview.alt = "";
+
+        document.body.style.overflow = previousBodyOverflow;
+
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
+      }
+
+      artButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          openViewer(button);
         });
-
       });
 
       closeButton.addEventListener("click", closeViewer);
@@ -766,12 +1026,25 @@
       });
 
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          closeViewer();
+
+        if (lightbox.hidden) {
+          return;
         }
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeViewer();
+          return;
+        }
+
+        if (event.key === "Tab") {
+          event.preventDefault();
+          closeButton.focus();
+        }
+
       });
 
-    });
+    })();
   </script>
 
 </body>
