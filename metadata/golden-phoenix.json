@@ -1,0 +1,55 @@
+
+{
+  "name": "The Golden Phoenix",
+  "description": "Rising through the cosmic darkness, The Golden Phoenix represents rebirth, strength, and eternal transformation. A symbol of limitless imagination, illuminated by golden fire and the energy of the universe.",
+  "image": "https://a26724071-blip.github.io/Morii82/assets/golden-phoenix.png",
+  "external_url": "https://a26724071-blip.github.io/Morii82/",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "BEYOND IMAGINATION"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "MORII_82"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Digital Art"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Rebirth"
+    },
+    {
+      "trait_type": "Element",
+      "value": "Golden Phoenix"
+    },
+    {
+      "trait_type": "Environment",
+      "value": "Cosmic Galaxy"
+    },
+    {
+      "trait_type": "Energy",
+      "value": "Rebirth"
+    },
+    {
+      "trait_type": "Color Palette",
+      "value": "Gold & Cosmic Black"
+    },
+    {
+      "trait_type": "AI Tool",
+      "value": "ChatGPT"
+    },
+    {
+      "trait_type": "Creation Date",
+      "value": "November 2026"
+    }
+  ],
+  "properties": {
+    "creator": "MORII_82",
+    "planned_edition": "1/1",
+    "license": "Personal display only; no commercial reproduction rights transferred.",
+    "status": "Not Minted"
+  }
+}
