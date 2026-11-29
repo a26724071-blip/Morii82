@@ -1,0 +1,55 @@
+
+{
+  "name": "Golden Universe",
+  "description": "A golden symbol of life and creation, floating beyond the boundaries of imagination. Surrounded by cosmic worlds and infinite light, Golden Universe represents harmony, growth, and the beauty of existence.",
+  "image": "https://a26724071-blip.github.io/Morii82/assets/golden-universe.png",
+  "external_url": "https://a26724071-blip.github.io/Morii82/",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "BEYOND IMAGINATION"
+    },
+    {
+      "trait_type": "Creator",
+      "value": "MORII_82"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Digital Art"
+    },
+    {
+      "trait_type": "Theme",
+      "value": "Cosmic Creation"
+    },
+    {
+      "trait_type": "Element",
+      "value": "Golden Tree"
+    },
+    {
+      "trait_type": "Environment",
+      "value": "Floating Island"
+    },
+    {
+      "trait_type": "Energy",
+      "value": "Creation"
+    },
+    {
+      "trait_type": "Color Palette",
+      "value": "Gold & Deep Blue"
+    },
+    {
+      "trait_type": "AI Tool",
+      "value": "ChatGPT"
+    },
+    {
+      "trait_type": "Creation Date",
+      "value": "November 2026"
+    }
+  ],
+  "properties": {
+    "creator": "MORII_82",
+    "planned_edition": "1/1",
+    "license": "Personal display only; no commercial reproduction rights transferred.",
+    "status": "Not Minted"
+  }
+}
