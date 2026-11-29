@@ -173,7 +173,47 @@ document.addEventListener("keydown", event => {
   }
 });
 </script>
+
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="Close">&times;</button>
+  <img id="lightboxImage" src="" alt="Artwork preview">
+</div>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const preview = document.getElementById("lightboxImage");
+const closeButton = document.getElementById("closeLightbox");
+
+document.querySelectorAll(".art img").forEach(image => {
+  image.addEventListener("click", () => {
+    preview.src = image.src;
+    preview.alt = image.alt;
+    lightbox.classList.add("active");
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  preview.src = "";
+}
+
+closeButton.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+});
+</script>
 </body>
+</html>
+/body>
 </html>
 
 </html>
