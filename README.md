@@ -371,12 +371,28 @@ footer strong { color: var(--gold); }
     type="button" aria-label="Close image">&times;</button>
   <img id="lightboxImage" src="" alt="Artwork preview">
 </div>
-
 <script>
-(function () {
+document.addEventListener("DOMContentLoaded", function () {
+
   const lightbox = document.getElementById("lightbox");
   const preview = document.getElementById("lightboxImage");
   const closeButton = document.getElementById("closeLightbox");
+
+  const images = document.querySelectorAll(".art-card img");
+
+  images.forEach(function (image) {
+
+    image.addEventListener("click", function () {
+
+      preview.src = image.src;
+      preview.alt = image.alt;
+
+      lightbox.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+    });
+
+  });
 
   function closeViewer() {
     lightbox.classList.remove("active");
@@ -384,25 +400,25 @@ footer strong { color: var(--gold); }
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll(".art-card img").forEach(function (image) {
-    image.addEventListener("click", function () {
-      preview.src = image.src;
-      preview.alt = image.alt;
-      lightbox.classList.add("active");
-      document.body.style.overflow = "hidden";
-    });
-  });
-
   closeButton.addEventListener("click", closeViewer);
 
   lightbox.addEventListener("click", function (event) {
-    if (event.target === lightbox) closeViewer();
+    if (event.target === lightbox) {
+      closeViewer();
+    }
   });
 
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeViewer();
+    if (event.key === "Escape") {
+      closeViewer();
+    }
   });
-})();
+
+});
+</script>
+</body>
+</html>
+
 </script>
 
 </body>
