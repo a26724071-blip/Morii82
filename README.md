@@ -5,6 +5,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MORII_82 | Digital Art</title>
+.art img {
+  cursor: zoom-in;
+  transition: transform 0.3s ease;
+}
+.art img:hover {
+  transform: scale(1.02);
+}
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.96);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.lightbox.active {
+  display: flex;
+}
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid #d8b45b;
+}
+.lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: #d8b45b;
+  font-size: 40px;
+  cursor: pointer;
+}
+  
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#eee;font-family:Georgia,serif}
@@ -23,6 +60,46 @@ footer{text-align:center;padding:40px 15px;border-top:1px solid #9c7935;color:#b
 </style>
 </head>
 <body>
+<div class="lightbox" id="lightbox">
+  <button id="closeLightbox" aria-label="Close">&times;</button>
+  <img id="lightboxImage" src="" alt="Artwork preview">
+</div>
+
+<script>
+const lightbox = document.getElementById("lightbox");
+const preview = document.getElementById("lightboxImage");
+const closeButton = document.getElementById("closeLightbox");
+
+document.querySelectorAll(".art img").forEach(image => {
+  image.addEventListener("click", () => {
+    preview.src = image.src;
+    preview.alt = image.alt;
+    lightbox.classList.add("active");
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  preview.src = "";
+}
+
+closeButton.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+});
+</script>
+</body>
+</html>
+
 <header>
 <img class="logo" src="assets/morii-logo.png" alt="Morii Logo">
 <h1>MORII_82</h1>
